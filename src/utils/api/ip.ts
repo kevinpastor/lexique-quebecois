@@ -18,5 +18,5 @@ export const getIpFromHeaders = (headers: Headers): string | undefined => (
 );
 
 export const getIpFromRequest = (request: NextRequest): string | undefined => (
-    request.ip ?? getIpFromHeaders(request.headers)
+    getIpFromHeaders(request.headers)
 );
