@@ -24,7 +24,7 @@ describe("likeAction", (): void => {
 
     describe("when no ip is available", (): void => {
         beforeEach((): void => {
-            vi.mocked(headers).mockReturnValue(new Headers());
+            vi.mocked(headers).mockResolvedValue(new Headers());
         });
 
         it("should not like", async (): Promise<void> => {
@@ -36,7 +36,7 @@ describe("likeAction", (): void => {
 
     describe("when an ip is available", (): void => {
         beforeEach((): void => {
-            vi.mocked(headers).mockReturnValue(new Headers({ "x-client-ip": "0.0.0.0" }));
+            vi.mocked(headers).mockResolvedValue(new Headers({ "x-client-ip": "0.0.0.0" }));
         });
 
         it("should limit request rate", async (): Promise<void> => {

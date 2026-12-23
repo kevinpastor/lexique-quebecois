@@ -9,7 +9,7 @@ import { dislike } from "./dislike";
 import { rateLimiter } from "../rate-limiter";
 
 export const dislikeAction = async (id: string): Promise<Status> => {
-    const ip: string | undefined = getIpFromHeaders(headers());
+    const ip: string | undefined = getIpFromHeaders(await headers());
     if (!ip) {
         return Status.Unauthorized;
     }

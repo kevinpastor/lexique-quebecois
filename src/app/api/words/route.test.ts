@@ -41,7 +41,7 @@ const wordRequestWithCaptchaStub: WithToken<WordRequest> = {
 const requestStub: NextRequest = new NextRequest(
     new URL("https://lexiquequebecois.com/api/words"),
     {
-        ip: "127.0.0.1",
+        headers: { "x-forwarded-for": "127.0.0.1" },
         method: Method.POST,
         body: JSON.stringify(wordRequestWithCaptchaStub)
     }
@@ -60,7 +60,7 @@ describe("POST", (): void => {
         const requestStubWithNoBody: NextRequest = new NextRequest(
             new URL("https://lexiquequebecois.com/api/words"),
             {
-                ip: "127.0.0.1",
+                headers: { "x-forwarded-for": "127.0.0.1" },
                 method: Method.POST
             }
         );
@@ -74,7 +74,7 @@ describe("POST", (): void => {
         const requestStubWithNoBody: NextRequest = new NextRequest(
             new URL("https://lexiquequebecois.com/api/words"),
             {
-                ip: "127.0.0.1",
+                headers: { "x-forwarded-for": "127.0.0.1" },
                 method: Method.POST
             }
         );
@@ -88,7 +88,7 @@ describe("POST", (): void => {
         const requestStubWithWrongBody: NextRequest = new NextRequest(
             new URL("https://lexiquequebecois.com/api/words"),
             {
-                ip: "127.0.0.1",
+                headers: { "x-forwarded-for": "127.0.0.1" },
                 method: Method.POST,
                 body: JSON.stringify({ label: "gyu" })
             }
@@ -103,7 +103,7 @@ describe("POST", (): void => {
         const requestStubWithWrongBody: NextRequest = new NextRequest(
             new URL("https://lexiquequebecois.com/api/words"),
             {
-                ip: "127.0.0.1",
+                headers: { "x-forwarded-for": "127.0.0.1" },
                 method: Method.POST,
                 body: JSON.stringify({
                     token: "10000000-aaaa-bbbb-cccc-000000000001",

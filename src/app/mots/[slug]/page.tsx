@@ -11,11 +11,12 @@ interface Params {
 }
 
 interface Props {
-    params: Params;
+    params: Promise<Params>;
 }
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
-    const word: Word | null = await cachedGetWordDefinitions(params.slug);
+    const { slug } = await params;
+    const word: Word | null = await cachedGetWordDefinitions(slug);
 
     if (!word || word.definitions.length === 0 || !word.definitions[0]) { // `definitions` should theoretically never be empty.
         return {};
@@ -32,7 +33,8 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
 
 export const revalidate: number = 86400; // Revalidate every day.
 
-const Page = async ({ params: { slug } }: Props): Promise<ReactElement> => {
+const Page = async ({ params }: Props): Promise<ReactElement> => {
+    const { slug } = await params;
     const word: Word | null = await cachedGetWordDefinitions(slug);
 
     return (

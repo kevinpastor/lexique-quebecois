@@ -1,19 +1,19 @@
 import { type PropsWithChildren, type ReactNode } from "react";
 import { FormProvider, type SubmitHandler } from "react-hook-form";
-import { type BaseSchema, type BaseSchemaAsync, type Output } from "valibot";
+import { type InferOutput } from "valibot";
 
-import { type UseFormProps, useForm } from "./use-form";
+import { type Schema, type UseFormProps, useForm } from "./use-form";
 
-interface Props<Schema extends BaseSchema | BaseSchemaAsync> {
-    useFormProps: UseFormProps<Schema>;
-    onSuccess: SubmitHandler<Output<Schema>>;
+interface Props<TSchema extends Schema> {
+    useFormProps: UseFormProps<TSchema>;
+    onSuccess: SubmitHandler<InferOutput<TSchema>>;
 }
 
-export const FormContainer = <Schema extends BaseSchema | BaseSchemaAsync>({
+export const FormContainer = <TSchema extends Schema>({
     useFormProps,
     onSuccess,
     children
-}: PropsWithChildren<Props<Schema>>): ReactNode => {
+}: PropsWithChildren<Props<TSchema>>): ReactNode => {
     const methods = useForm(useFormProps);
     const { handleSubmit } = methods;
 

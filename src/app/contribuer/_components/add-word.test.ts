@@ -9,7 +9,7 @@ import { type WithToken } from "~/types/with-token";
 import { WordClass } from "~/types/word-class";
 import { type WordRequest } from "~/types/word-request";
 
-const fetchMock = vi.fn<Parameters<typeof fetch>, ReturnType<typeof fetch>>()
+const fetchMock = vi.fn<typeof fetch>()
     .mockResolvedValue({
         ok: true
     } as Partial<Response> as Response);
