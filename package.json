@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": "^20.0.0",
+    "node": "^26.0.0",
     "pnpm": "^9.0.0"
   },
+  "packageManager": "pnpm@9.15.9",
   "scripts": {
     "start": "next dev --turbo",
     "start:profile": "cross-env PROFILE=true next dev",
@@ -60,7 +61,7 @@
     "@stryker-mutator/vitest-runner": "^9.6.1",
     "@stylistic/eslint-plugin": "^1.8.1",
     "@testing-library/react": "^15.0.7",
-    "@types/node": "^20.19.43",
+    "@types/node": "^26.6.12",
     "@types/react": "^18.3.33",
     "@types/react-helmet": "^6.1.11",
     "@types/request-ip": "^0.0.41",

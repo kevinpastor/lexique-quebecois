@@ -6,7 +6,7 @@
 	"image": "mcr.microsoft.com/devcontainers/base:bookworm",
 	"features": {
 		"ghcr.io/devcontainers/features/node:1": {
-			"version": "18",
+			"version": "26",
 			"nvmVersion": "latest"
 		}
 	},
